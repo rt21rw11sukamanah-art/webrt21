@@ -1687,6 +1687,25 @@
       body { background: #FFFFFF !important; }
       .card, .stat-box, .trx-card { box-shadow: none !important; border: 1px solid #CCC !important; }
     }
+
+    /* ANIMASI GESER ANTAR MENU (HP) */
+    @keyframes swipeInFromRight {
+      from { opacity: 0.35; transform: translateX(34px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes swipeInFromLeft {
+      from { opacity: 0.35; transform: translateX(-34px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .view-section.swipe-from-right {
+      animation: swipeInFromRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .view-section.swipe-from-left {
+      animation: swipeInFromLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .main-viewport {
+      touch-action: pan-y;
+    }
   </style>
 </head>
 <body>
@@ -4576,6 +4595,101 @@
     return false;
   }
 
+  function initMobileSwipeNav() {
+    const area = document.querySelector('.main-viewport') || document.body;
+    let startX = 0;
+    let startY = 0;
+    let startTs = 0;
+    let tracking = false;
+
+    function isModalOpen() {
+      const dlg = document.getElementById('customDialogOverlay');
+      return (
+        (ssOverlay && ssOverlay.style.display === 'flex') ||
+        (pickerOv && pickerOv.style.display === 'flex') ||
+        (calOv && calOv.style.display === 'flex') ||
+        (dlg && dlg.style.display === 'flex')
+      );
+    }
+
+    function isInsideIgnoredTarget(el) {
+      if (!el || !el.closest) return false;
+      if (el.closest('#mobNavWrap, .header-mobile, input, textarea, select, [contenteditable="true"], .table-wrap, .subtab-bar, .rekap-tabs')) {
+        return true;
+      }
+      // Jangan ganggu elemen yang punya scroll horizontal sendiri
+      let node = el;
+      while (node && node !== area) {
+        const st = window.getComputedStyle(node);
+        if ((st.overflowX === 'auto' || st.overflowX === 'scroll') && node.scrollWidth > node.clientWidth + 8) {
+          return true;
+        }
+        node = node.parentElement;
+      }
+      return false;
+    }
+
+    function getVisibleMobTabs() {
+      return Array.from(document.querySelectorAll('#mobNavBar .nav-btn[data-view]')).filter(btn => {
+        return btn.style.display !== 'none' && btn.offsetParent !== null;
+      });
+    }
+
+    function triggerSwipeAnim(direction) {
+      const targetId = currentView === 'division' ? 'view-division' : 'view-' + currentView;
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      el.classList.remove('swipe-from-right', 'swipe-from-left');
+      void el.offsetWidth;
+      el.classList.add(direction === 'next' ? 'swipe-from-right' : 'swipe-from-left');
+      setTimeout(() => el.classList.remove('swipe-from-right', 'swipe-from-left'), 280);
+    }
+
+    area.addEventListener('touchstart', (e) => {
+      if (window.innerWidth >= 1024) { tracking = false; return; }
+      if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+      if (currentView === 'rekap') { tracking = false; return; }
+      if (isModalOpen()) { tracking = false; return; }
+      if (isInsideIgnoredTarget(e.target)) { tracking = false; return; }
+
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      startTs = Date.now();
+      tracking = true;
+    }, { passive: true });
+
+    area.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+
+    area.addEventListener('touchend', (e) => {
+      if (!tracking) return;
+      tracking = false;
+      if (window.innerWidth >= 1024 || isModalOpen()) return;
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+
+      const dt = Date.now() - startTs;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+
+      // Harus geseran horizontal tegas (bukan scroll naik-turun)
+      if (dt > 650 || Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+
+      const tabs = getVisibleMobTabs();
+      if (tabs.length < 2) return;
+
+      const activeKey = currentView === 'division' ? ('div:' + currentDivisiKode) : currentView;
+      const idx = tabs.findIndex(b => b.dataset.view === activeKey);
+      if (idx === -1) return;
+
+      const dir = dx < 0 ? 'next' : 'prev';
+      const nextIdx = dir === 'next' ? idx + 1 : idx - 1;
+      if (nextIdx < 0 || nextIdx >= tabs.length) return;
+
+      const nextView = tabs[nextIdx].dataset.view;
+      navigateTo(nextView);
+      triggerSwipeAnim(dir);
+    }, { passive: true });
+  }
+
   function startAutoRefresh() {
     if (autoRefreshTimer) clearInterval(autoRefreshTimer);
     const intervalMs = currentUser ? 30000 : 20000;
@@ -4598,6 +4712,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     buildSidebarDivisions();
     initEvents();
+    initMobileSwipeNav();
 
     // Pulihkan cache lokal supaya langsung tampil instan
     const cachedStr = safeGetStorage(STORAGE_CACHE_KEY);
