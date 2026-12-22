@@ -199,23 +199,86 @@
     }
 
     /* NAVIGASI MOBILE */
-    .nav-bar-mobile {
-      display: flex;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--hairline);
-      overflow-x: auto;
+    .nav-bar-mobile-wrap {
       position: fixed;
       top: 62px;
       left: 0;
       right: 0;
       width: 100%;
       z-index: 35;
-      padding: 0 8px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+    }
+    .nav-bar-mobile {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      padding: 0 30px 0 8px;
       scrollbar-width: none;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
     }
     .nav-bar-mobile::-webkit-scrollbar { display: none; }
+    .nav-scroll-hint {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 34px;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--hijau-teduh);
+      z-index: 2;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .nav-scroll-hint.left {
+      left: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.98) 55%, rgba(255,255,255,0));
+    }
+    .nav-scroll-hint.right {
+      right: 0;
+      background: linear-gradient(270deg, rgba(255,255,255,0.98) 55%, rgba(255,255,255,0));
+    }
+    .nav-scroll-hint svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: nudgeRight 1.6s ease-in-out infinite;
+    }
+    .nav-scroll-hint.left svg {
+      animation-name: nudgeLeft;
+    }
+    .nav-scroll-hint.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes nudgeRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(2.5px); }
+    }
+    @keyframes nudgeLeft {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-2.5px); }
+    }
+    @keyframes spinIcon {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .is-spinning svg {
+      animation: spinIcon 0.8s linear infinite;
+    }
 
     @media (max-width: 1023px) {
       .main-viewport {
@@ -247,7 +310,7 @@
     /* SIDEBAR PC */
     @media (min-width: 1024px) {
       body { padding-bottom: 20px; }
-      .header-mobile, .nav-bar-mobile { display: none !important; }
+      .header-mobile, .nav-bar-mobile-wrap, .nav-bar-mobile { display: none !important; }
 
       .sidebar-pc {
         display: flex;
@@ -827,6 +890,118 @@
       .stats-grid-4 { gap: 7px; }
       .stats-grid-4 .stat-box { padding: 11px 10px; }
     }
+    .stat-box.clickable {
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .stat-box.clickable:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(30, 77, 72, 0.12);
+    }
+    .stat-box.clickable:active {
+      transform: translateY(0);
+    }
+    .stat-click-hint {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      opacity: 0.72;
+    }
+    .stat-box.primary .stat-click-hint { color: #FCE2A6; opacity: 0.9; }
+    .stat-box.income .stat-click-hint { color: var(--sage-dark); }
+    .stat-box.expense .stat-click-hint { color: var(--danger-dark); }
+    .stat-box.gabah .stat-click-hint { color: #8A5D12; }
+    .stat-click-hint svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .rekap-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .rekap-tab-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--hairline);
+      background: #FFF;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .rekap-tab-btn.active {
+      background: var(--hijau-teduh);
+      color: #F8F3EA;
+      border-color: var(--hijau-teduh);
+    }
+    .rekap-div-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .rekap-div-grid { grid-template-columns: 1fr; }
+    }
+    .rekap-div-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: #FFF;
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .rekap-div-row:hover {
+      border-color: var(--kuning-padi);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(30, 77, 72, 0.08);
+    }
+    .rekap-div-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--hijau-teduh);
+      margin-bottom: 2px;
+    }
+    .rekap-div-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .rekap-div-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--hijau-teduh);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .rekap-div-val.income { color: var(--sage-dark); }
+    .rekap-div-val.expense { color: var(--danger-dark); }
+    .rekap-div-val.gabah { color: #8A5D12; }
+    .rekap-div-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-align: right;
+    }
+
     .filter-grid-4 {
       display: grid;
       grid-template-columns: 1fr;
@@ -1489,7 +1664,7 @@
 
     /* PRINT FRIENDLY */
     @media print {
-      .sidebar-pc, .header-mobile, .nav-bar-mobile, .no-print, #toastStack, #globalLoading, .picker-overlay {
+      .sidebar-pc, .header-mobile, .nav-bar-mobile-wrap, .nav-bar-mobile, .no-print, #toastStack, #globalLoading, .picker-overlay {
         display: none !important;
       }
       .main-viewport { margin-left: 0 !important; width: 100% !important; padding-top: 0 !important; }
@@ -1684,17 +1859,25 @@
     </header>
 
     <!-- NAVIGASI TAB GESER MOBILE -->
-    <nav class="nav-bar-mobile" id="mobNavBar">
-      <button type="button" class="nav-btn active" data-view="dashboard">Dashboard</button>
-      <button type="button" class="nav-btn" data-view="div:WAKAF">Wakaf</button>
-      <button type="button" class="nav-btn" data-view="div:BAITUL_MAL">Baitul Mal</button>
-      <button type="button" class="nav-btn" data-view="div:PERELEK">Perelek</button>
-      <button type="button" class="nav-btn" data-view="div:PUPUK_PEMUDA">Pupuk Pemuda</button>
-      <button type="button" class="nav-btn" data-view="div:PUPUK_ORTU">Pupuk Ortu</button>
-      <button type="button" class="nav-btn" data-view="div:SARPRAS_TRATAG">Sarpras</button>
-      <button type="button" class="nav-btn" data-view="login" id="mobNavLogin">Login</button>
-      <button type="button" class="nav-btn" data-view="admin" id="mobNavAdmin" style="display:none;">Pengurus</button>
-    </nav>
+    <div class="nav-bar-mobile-wrap" id="mobNavWrap">
+      <button type="button" class="nav-scroll-hint left is-hidden" id="mobNavScrollLeft" aria-label="Geser menu ke kiri">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <nav class="nav-bar-mobile" id="mobNavBar" aria-label="Menu Laporan">
+        <button type="button" class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button type="button" class="nav-btn" data-view="div:WAKAF">Wakaf</button>
+        <button type="button" class="nav-btn" data-view="div:BAITUL_MAL">Baitul Mal</button>
+        <button type="button" class="nav-btn" data-view="div:PERELEK">Perelek</button>
+        <button type="button" class="nav-btn" data-view="div:PUPUK_PEMUDA">Pupuk Pemuda RT21</button>
+        <button type="button" class="nav-btn" data-view="div:PUPUK_ORTU">Pupuk Lingkungan RT21</button>
+        <button type="button" class="nav-btn" data-view="div:SARPRAS_TRATAG">Sarpras</button>
+        <button type="button" class="nav-btn" data-view="login" id="mobNavLogin">Login</button>
+        <button type="button" class="nav-btn" data-view="admin" id="mobNavAdmin" style="display:none;">Pengurus</button>
+      </nav>
+      <button type="button" class="nav-scroll-hint right" id="mobNavScrollRight" aria-label="Geser menu ke kanan">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
 
     <main class="container">
 
@@ -1736,22 +1919,26 @@
 
         <!-- RINGKASAN TOTAL GABUNGAN -->
         <div class="stats-grid-4">
-          <div class="stat-box income">
+          <div class="stat-box income clickable" data-rekap="IN_UANG" role="button" tabindex="0" aria-label="Lihat rincian pemasukan uang">
+            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Pemasukan Uang</div>
             <div class="stat-val" id="dashTotalIn">Rp0</div>
             <div class="stat-sub">Kas tunai semua pos</div>
           </div>
-          <div class="stat-box expense">
+          <div class="stat-box expense clickable" data-rekap="OUT_UANG" role="button" tabindex="0" aria-label="Lihat rincian pengeluaran uang">
+            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Pengeluaran Uang</div>
             <div class="stat-val" id="dashTotalOut">Rp0</div>
             <div class="stat-sub">Kas tunai semua pos</div>
           </div>
-          <div class="stat-box primary">
+          <div class="stat-box primary clickable" data-rekap="SALDO_UANG" role="button" tabindex="0" aria-label="Lihat rincian total saldo uang">
+            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Total Saldo Uang</div>
             <div class="stat-val" id="dashTotalSaldo">Rp0</div>
             <div class="stat-sub" id="dashTotalTrx">0 transaksi tercatat</div>
           </div>
-          <div class="stat-box gabah">
+          <div class="stat-box gabah clickable" data-rekap="GABAH" role="button" tabindex="0" aria-label="Lihat rincian total stok gabah">
+            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Total Stok Gabah</div>
             <div class="stat-val" id="dashTotalGabah">0 kg</div>
             <div class="stat-sub" id="dashTotalGabahSub">Wakaf &amp; Pupuk</div>
@@ -1809,22 +1996,26 @@
         </div>
 
         <div class="stats-grid-3" id="divStatsGrid">
-          <div class="stat-box income">
+          <div class="stat-box income clickable" data-div-filter="IN_UANG" role="button" tabindex="0">
+            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Pemasukan Uang</div>
             <div class="stat-val" id="divStatIn">Rp0</div>
             <div class="stat-sub" id="divStatInCnt">0 catatan</div>
           </div>
-          <div class="stat-box expense">
+          <div class="stat-box expense clickable" data-div-filter="OUT_UANG" role="button" tabindex="0">
+            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Pengeluaran Uang</div>
             <div class="stat-val" id="divStatOut">Rp0</div>
             <div class="stat-sub" id="divStatOutCnt">0 catatan</div>
           </div>
-          <div class="stat-box primary">
+          <div class="stat-box primary clickable" data-div-filter="ALL_UANG" role="button" tabindex="0">
+            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Saldo Uang</div>
             <div class="stat-val" id="divStatSaldo">Rp0</div>
             <div class="stat-sub" id="divStatScopeLabel">Sesuai filter</div>
           </div>
-          <div class="stat-box gabah" id="divStatGabahBox" style="display:none;">
+          <div class="stat-box gabah clickable" id="divStatGabahBox" data-div-filter="ALL_GABAH" role="button" tabindex="0" style="display:none;">
+            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Stok Gabah</div>
             <div class="stat-val" id="divStatGabah">0 kg</div>
             <div class="stat-sub" id="divStatGabahSub">Masuk 0 / Keluar 0 kg</div>
@@ -1891,6 +2082,65 @@
       </section>
 
       <!-- ================= VIEW 3: LOGIN PENGURUS ================= -->
+      <!-- ================= VIEW 2B: PERINCIAN RINGKASAN DASHBOARD ================= -->
+      <section id="view-rekap" class="view-section" style="display:none;">
+        <div class="capsule-panel" style="border-left:4px solid var(--kuning-padi);">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <button type="button" class="btn-soft no-print" id="btnBackFromRekap" style="padding:5px 10px;">
+                  <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  Kembali
+                </button>
+                <span class="pill pill-div" id="rekapBadge">RINCIAN</span>
+              </div>
+              <h2 style="margin:6px 0 3px; font-size:20px; color:var(--hijau-teduh); font-weight:800;" id="rekapTitle">Perincian Laporan</h2>
+              <p style="margin:0; font-size:12.5px; color:var(--text-muted); line-height:1.45;" id="rekapDesc"></p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+              <button type="button" class="btn-soft" id="btnPrintRekap">
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Cetak Rekap
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rekap-tabs no-print">
+          <button type="button" class="rekap-tab-btn" data-rekap-tab="IN_UANG">Pemasukan Uang</button>
+          <button type="button" class="rekap-tab-btn" data-rekap-tab="OUT_UANG">Pengeluaran Uang</button>
+          <button type="button" class="rekap-tab-btn" data-rekap-tab="SALDO_UANG">Total Saldo Uang</button>
+          <button type="button" class="rekap-tab-btn" data-rekap-tab="GABAH">Total Stok Gabah</button>
+        </div>
+
+        <div class="stats-grid-3" id="rekapSummaryStrip"></div>
+
+        <div class="card">
+          <div class="section-title" style="margin-bottom:10px;">
+            <span class="section-title-left">
+              <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span id="rekapDivHeading">Rincian per Pos Keuangan</span>
+            </span>
+            <span style="font-size:11px; color:var(--text-muted); font-weight:600;">Klik pos untuk buka laporannya</span>
+          </div>
+          <div class="rekap-div-grid" id="rekapDivGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title" style="margin-bottom:10px;">
+            <span class="section-title-left">
+              <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span id="rekapListHeading">Daftar Transaksi Terkait</span>
+            </span>
+            <span id="rekapListCount" style="font-size:11.5px; color:var(--text-muted); font-weight:700;">0 catatan</span>
+          </div>
+          <div class="no-print" style="margin-bottom:12px;">
+            <input type="text" id="rekapSearchInput" class="form-control" placeholder="Cari keterangan, divisi, atau penginput...">
+          </div>
+          <div id="rekapTrxList"></div>
+        </div>
+      </section>
+
       <section id="view-login" class="view-section" style="display:none;">
         <div class="login-wrap">
           <div class="card" style="padding:28px 24px;">
@@ -2272,15 +2522,15 @@
     },
     {
       kode: 'PUPUK_PEMUDA',
-      nama: 'Pupuk Pemuda (Gemuk)',
-      short: 'Pupuk Pemuda',
+      nama: 'Pupuk Pemuda RT21 (Gemuk)',
+      short: 'Pupuk Pemuda RT21',
       deskripsi: 'Laporan pemasukan dan pengeluaran kas pupuk kelompok pemuda',
       icon: '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 22v-9"/><path d="M12 13C12 7 7 4 3 4c0 5 3 9 9 9Z"/><path d="M12 13c0-4 3-7 9-7-1 4-4 7-9 7Z"/></svg>'
     },
     {
       kode: 'PUPUK_ORTU',
-      nama: 'Pupuk Orang Tua (Gemuk)',
-      short: 'Pupuk Orang Tua',
+      nama: 'Pupuk Lingkungan RT21 (Gemuk)',
+      short: 'Pupuk Lingkungan RT21',
       deskripsi: 'Laporan pemasukan dan pengeluaran kas pupuk kelompok orang tua',
       icon: '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 22V10"/><path d="M17 14c2.8 0 5-2.2 5-5s-2.2-5-5-5c-1.4 0-2.7.6-3.6 1.5A4 4 0 0 0 6 8a4 4 0 0 0 .5 8Z"/></svg>'
     },
@@ -2302,6 +2552,8 @@
   let divFilterMonth = 'ALL';
   let divFilterJenis = 'ALL';
   let divFilterBentuk = 'ALL';
+  let currentRekapMode = 'SALDO_UANG';
+  let lastSyncStartTs = 0;
   const DIVISI_GABAH_DEFAULT = ['WAKAF', 'PUPUK_PEMUDA', 'PUPUK_ORTU'];
   let admFilterDivisi = 'ALL';
   let appData = {
@@ -2511,18 +2763,48 @@
   // =========================================================================
   // API CLIENT (APPS SCRIPT WEB APP)
   // =========================================================================
-  async function apiPost(payload, loadingLabel) {
-    if (loadingLabel) showLoading(loadingLabel);
+  function setRefreshSpinning(active) {
+    ['pcBtnRefresh', 'mobBtnRefresh'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.classList.toggle('is-spinning', !!active);
+    });
+  }
+
+  async function apiGetPublic(timeoutMs) {
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 15000) : null;
     try {
-      const resp = await fetch(API_URL, {
-        method: 'POST',
+      const url = API_URL + (API_URL.includes('?') ? '&' : '?') + '_t=' + Date.now();
+      const resp = await fetch(url, {
+        method: 'GET',
         redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined
       });
       const text = await resp.text();
       return JSON.parse(text);
     } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function apiPost(payload, loadingLabel) {
+    if (loadingLabel) showLoading(loadingLabel);
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
+    try {
+      const resp = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      const text = await resp.text();
+      return JSON.parse(text);
+    } finally {
+      if (timer) clearTimeout(timer);
       if (loadingLabel) hideLoading();
     }
   }
@@ -2537,8 +2819,11 @@
   }
 
   async function refreshData(silent) {
-    if (isSyncing) return;
+    const now = Date.now();
+    if (isSyncing && (now - lastSyncStartTs) < 18000) return;
     isSyncing = true;
+    lastSyncStartTs = now;
+    setRefreshSpinning(true);
     updateLiveStatus('live', 'Sinkron...');
 
     try {
@@ -2561,7 +2846,15 @@
           currentUser.divisiAkses = res.user.divisiAkses;
         }
       } else {
-        res = await apiPost({ action: 'getPublicData' }, silent ? '' : 'Memuat laporan RT 21...');
+        if (!silent) showLoading('Memuat laporan RT 21...');
+        try {
+          res = await apiGetPublic(14000);
+          if (!res || res.status !== 'sukses') throw new Error('GET fallback');
+        } catch (errGet) {
+          res = await apiPost({ action: 'getPublicData' }, '');
+        } finally {
+          if (!silent) hideLoading();
+        }
       }
 
       if (res && res.status === 'sukses') {
@@ -2576,7 +2869,7 @@
         }));
 
         renderAll();
-        const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         updateLiveStatus('live', 'Live \u2022 ' + jam);
       } else {
         updateLiveStatus('paused', 'Gagal Muat');
@@ -2588,6 +2881,7 @@
       }
     } finally {
       isSyncing = false;
+      setRefreshSpinning(false);
     }
   }
 
@@ -2823,10 +3117,28 @@
     `).join('');
   }
 
+  function updateMobNavScrollHints() {
+    const bar = document.getElementById('mobNavBar');
+    const leftBtn = document.getElementById('mobNavScrollLeft');
+    const rightBtn = document.getElementById('mobNavScrollRight');
+    if (!bar || !leftBtn || !rightBtn) return;
+    const maxScroll = bar.scrollWidth - bar.clientWidth;
+    if (maxScroll <= 4) {
+      leftBtn.classList.add('is-hidden');
+      rightBtn.classList.add('is-hidden');
+      return;
+    }
+    leftBtn.classList.toggle('is-hidden', bar.scrollLeft <= 6);
+    rightBtn.classList.toggle('is-hidden', bar.scrollLeft >= maxScroll - 6);
+  }
+
   function navigateTo(viewKey, pushHistory) {
     if (viewKey.startsWith('div:')) {
       currentDivisiKode = viewKey.replace('div:', '');
       currentView = 'division';
+    } else if (viewKey.startsWith('rekap:')) {
+      currentRekapMode = viewKey.replace('rekap:', '') || 'SALDO_UANG';
+      currentView = 'rekap';
     } else {
       currentView = viewKey;
     }
@@ -2836,10 +3148,18 @@
     const targetEl = document.getElementById(targetId);
     if (targetEl) targetEl.style.display = 'block';
 
-    const matchKey = currentView === 'division' ? ('div:' + currentDivisiKode) : currentView;
+    const matchKey = currentView === 'division'
+      ? ('div:' + currentDivisiKode)
+      : (currentView === 'rekap' ? 'dashboard' : currentView);
     document.querySelectorAll('.sb-item, .nav-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.view === matchKey);
     });
+
+    const activeMobBtn = document.querySelector('#mobNavBar .nav-btn.active');
+    if (activeMobBtn && activeMobBtn.scrollIntoView) {
+      try { activeMobBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+    }
+    setTimeout(updateMobNavScrollHints, 220);
 
     if (currentView === 'division') {
       divFilterMonth = 'ALL';
@@ -2850,6 +3170,10 @@
       document.getElementById('divMonthPickerLabel').textContent = 'Semua Bulan';
       document.getElementById('divJenisPickerLabel').textContent = 'Semua Jenis';
       renderDivisionView();
+    } else if (currentView === 'rekap') {
+      const sr = document.getElementById('rekapSearchInput');
+      if (sr) sr.value = '';
+      renderRekapView();
     } else if (currentView === 'dashboard') {
       renderDashboard();
     } else if (currentView === 'admin') {
@@ -2860,8 +3184,9 @@
       renderAdminPanel();
     }
 
+    const histKey = currentView === 'rekap' ? ('rekap:' + currentRekapMode) : matchKey;
     if (pushHistory !== false) {
-      try { window.history.pushState({ view: matchKey }, ''); } catch (e) {}
+      try { window.history.pushState({ view: histKey }, ''); } catch (e) {}
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     scheduleAutoFit();
@@ -2909,8 +3234,181 @@
     renderAuthUI();
     renderDashboard();
     if (currentView === 'division') renderDivisionView();
+    if (currentView === 'rekap') renderRekapView();
     if (currentView === 'admin' && currentUser) renderAdminPanel();
     scheduleAutoFit();
+  }
+
+  function renderRekapView() {
+    const mode = currentRekapMode || 'SALDO_UANG';
+    const metaMap = {
+      IN_UANG: {
+        badge: 'PEMASUKAN UANG',
+        title: 'Rincian Pemasukan Uang',
+        desc: 'Akumulasi seluruh kas tunai masuk dari keenam pos keuangan RT 21 Sukamanah.',
+        divHeading: 'Pemasukan Uang per Pos',
+        listHeading: 'Semua Catatan Pemasukan Uang'
+      },
+      OUT_UANG: {
+        badge: 'PENGELUARAN UANG',
+        title: 'Rincian Pengeluaran Uang',
+        desc: 'Akumulasi seluruh kas tunai keluar dari keenam pos keuangan RT 21 Sukamanah.',
+        divHeading: 'Pengeluaran Uang per Pos',
+        listHeading: 'Semua Catatan Pengeluaran Uang'
+      },
+      SALDO_UANG: {
+        badge: 'TOTAL SALDO UANG',
+        title: 'Rincian Total Saldo Uang',
+        desc: 'Perbandingan pemasukan, pengeluaran, dan saldo akhir kas tunai tiap pos keuangan.',
+        divHeading: 'Saldo Uang per Pos',
+        listHeading: 'Semua Catatan Transaksi Uang'
+      },
+      GABAH: {
+        badge: 'STOK GABAH (KG)',
+        title: 'Rincian Total Stok Gabah',
+        desc: 'Stok gabah masuk, keluar/terjual, dan sisa saldo gabah dalam satuan kilogram (Kg).',
+        divHeading: 'Stok Gabah per Pos',
+        listHeading: 'Semua Catatan Transaksi Gabah'
+      }
+    };
+    const m = metaMap[mode] || metaMap.SALDO_UANG;
+    document.getElementById('rekapBadge').textContent = m.badge;
+    document.getElementById('rekapTitle').textContent = m.title;
+    document.getElementById('rekapDesc').textContent = m.desc;
+    document.getElementById('rekapDivHeading').textContent = m.divHeading;
+    document.getElementById('rekapListHeading').textContent = m.listHeading;
+
+    document.querySelectorAll('.rekap-tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.rekapTab === mode);
+    });
+
+    const tot = (appData.ringkasan && appData.ringkasan.total) ? appData.ringkasan.total : { pemasukan: 0, pengeluaran: 0, saldo: 0, stokGabah: 0, gabahMasuk: 0, gabahKeluar: 0, jumlahTransaksi: 0 };
+    const divRows = (appData.ringkasan && Array.isArray(appData.ringkasan.divisi)) ? appData.ringkasan.divisi : [];
+    const allTrx = Array.isArray(appData.transaksi) ? appData.transaksi : [];
+
+    // Summary strip
+    const strip = document.getElementById('rekapSummaryStrip');
+    if (mode === 'GABAH') {
+      let gInAll = 0, gOutAll = 0;
+      allTrx.forEach(t => {
+        if ((t.bentuk || 'UANG').toUpperCase() === 'GABAH') {
+          if (t.jenis === 'PEMASUKAN') gInAll += Number(t.nominal || 0);
+          else gOutAll += Number(t.nominal || 0);
+        }
+      });
+      strip.innerHTML = `
+        <div class="stat-box income"><div class="stat-label">Gabah Masuk</div><div class="stat-val">${formatKg(gInAll)}</div><div class="stat-sub">Semua pos</div></div>
+        <div class="stat-box expense"><div class="stat-label">Gabah Keluar / Terjual</div><div class="stat-val">${formatKg(gOutAll)}</div><div class="stat-sub">Konversi &amp; penyaluran</div></div>
+        <div class="stat-box gabah"><div class="stat-label">Sisa Stok Gabah</div><div class="stat-val">${formatKg(gInAll - gOutAll)}</div><div class="stat-sub">Wakaf &amp; Pupuk</div></div>
+      `;
+    } else {
+      strip.innerHTML = `
+        <div class="stat-box income"><div class="stat-label">Pemasukan Uang</div><div class="stat-val">${formatRp(tot.pemasukan || 0)}</div><div class="stat-sub">Kas tunai semua pos</div></div>
+        <div class="stat-box expense"><div class="stat-label">Pengeluaran Uang</div><div class="stat-val">${formatRp(tot.pengeluaran || 0)}</div><div class="stat-sub">Kas tunai semua pos</div></div>
+        <div class="stat-box primary"><div class="stat-label">Total Saldo Uang</div><div class="stat-val">${formatRp(tot.saldo || 0)}</div><div class="stat-sub">${tot.jumlahTransaksi || 0} transaksi total</div></div>
+      `;
+    }
+
+    // Per-division breakdown
+    const divGrid = document.getElementById('rekapDivGrid');
+    divGrid.innerHTML = DIVISI_META.map(dm => {
+      const f = divRows.find(r => r.kodeDivisi === dm.kode) || {
+        totalPemasukan: 0, totalPengeluaran: 0, saldoAkhir: 0, gabahMasuk: 0, gabahKeluar: 0, stokGabah: 0, jumlahTransaksi: 0
+      };
+      let valHtml = '';
+      let subHtml = '';
+      let metaHtml = `${f.jumlahTransaksi || 0} catatan`;
+      if (mode === 'IN_UANG') {
+        valHtml = `<div class="rekap-div-val income">+${formatRp(f.totalPemasukan || 0)}</div>`;
+        subHtml = `<div class="rekap-div-sub">Saldo: ${formatRp(f.saldoAkhir || 0)}</div>`;
+      } else if (mode === 'OUT_UANG') {
+        valHtml = `<div class="rekap-div-val expense">-${formatRp(f.totalPengeluaran || 0)}</div>`;
+        subHtml = `<div class="rekap-div-sub">Saldo: ${formatRp(f.saldoAkhir || 0)}</div>`;
+      } else if (mode === 'GABAH') {
+        let dgIn = Number(f.gabahMasuk || 0), dgOut = Number(f.gabahKeluar || 0);
+        if (dgIn === 0 && dgOut === 0) {
+          allTrx.filter(t => t.kodeDivisi === dm.kode && (t.bentuk || 'UANG').toUpperCase() === 'GABAH').forEach(t => {
+            if (t.jenis === 'PEMASUKAN') dgIn += Number(t.nominal || 0);
+            else dgOut += Number(t.nominal || 0);
+          });
+        }
+        valHtml = `<div class="rekap-div-val gabah">${formatKg(dgIn - dgOut)}</div>`;
+        subHtml = `<div class="rekap-div-sub">Masuk ${formatKg(dgIn)} / Keluar ${formatKg(dgOut)}</div>`;
+      } else {
+        valHtml = `<div class="rekap-div-val">${formatRp(f.saldoAkhir || 0)}</div>`;
+        subHtml = `<div class="rekap-div-sub">+${formatRp(f.totalPemasukan || 0)} / -${formatRp(f.totalPengeluaran || 0)}</div>`;
+      }
+      return `
+        <div class="rekap-div-row" data-open-div="${dm.kode}">
+          <div style="min-width:0;">
+            <div class="rekap-div-name">${escapeHtml(dm.nama)}</div>
+            <div class="rekap-div-meta">${metaHtml}</div>
+          </div>
+          <div>${valHtml}${subHtml}</div>
+        </div>
+      `;
+    }).join('');
+    divGrid.querySelectorAll('.rekap-div-row').forEach(row => {
+      row.addEventListener('click', () => navigateTo('div:' + row.dataset.openDiv));
+    });
+
+    // Filtered transaction list
+    const q = (document.getElementById('rekapSearchInput').value || '').toLowerCase().trim();
+    const list = allTrx.filter(t => {
+      const bVal = (t.bentuk || 'UANG').toUpperCase();
+      if (mode === 'IN_UANG' && !(bVal === 'UANG' && t.jenis === 'PEMASUKAN')) return false;
+      if (mode === 'OUT_UANG' && !(bVal === 'UANG' && t.jenis === 'PENGELUARAN')) return false;
+      if (mode === 'SALDO_UANG' && bVal !== 'UANG') return false;
+      if (mode === 'GABAH' && bVal !== 'GABAH') return false;
+      if (q) {
+        const dNama = (getDivMeta(t.kodeDivisi).nama || '').toLowerCase();
+        const hit = (t.keterangan || '').toLowerCase().includes(q)
+          || (t.diinputOleh || '').toLowerCase().includes(q)
+          || (t.idTransaksi || '').toLowerCase().includes(q)
+          || dNama.includes(q);
+        if (!hit) return false;
+      }
+      return true;
+    });
+
+    document.getElementById('rekapListCount').textContent = list.length + ' catatan';
+    const listEl = document.getElementById('rekapTrxList');
+    if (list.length === 0) {
+      listEl.innerHTML = '<div style="text-align:center; padding:26px 14px; color:var(--text-muted); font-size:13px;">Belum ada transaksi yang sesuai untuk kategori ini.</div>';
+      return;
+    }
+
+    listEl.innerHTML = list.map(t => {
+      const isIn = t.jenis === 'PEMASUKAN';
+      const isGabah = (t.bentuk || 'UANG').toUpperCase() === 'GABAH';
+      const cls = isGabah ? 'gabah' : (isIn ? 'pemasukan' : 'pengeluaran');
+      const nomCls = isGabah ? (isIn ? 'gabah-in' : 'gabah-out') : cls;
+      const dm = getDivMeta(t.kodeDivisi);
+      const safeUrl = t.buktiUrl ? resolveImageUrl(t.buktiUrl) : '';
+      return `
+        <div class="trx-card ${cls}">
+          <div class="trx-head">
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                <span class="pill pill-div">${escapeHtml(dm.short)}</span>
+                <span class="pill ${isIn ? 'pill-in' : 'pill-out'}">${isIn ? 'MASUK' : 'KELUAR'}</span>
+                ${isGabah ? '<span class="pill pill-gabah">GABAH (KG)</span>' : ''}
+                <span style="font-size:11px; color:var(--text-muted); font-weight:600;">${escapeHtml(formatTanggalIndo(t.tanggal))}</span>
+              </div>
+              <div class="trx-desc">${escapeHtml(t.keterangan || '-')}</div>
+              <div class="trx-meta">Oleh: ${escapeHtml(t.diinputOleh || 'Pengurus')} • ID: ${escapeHtml(t.idTransaksi || '-')}</div>
+            </div>
+            <div style="text-align:right; flex-shrink:0;">
+              <div class="trx-nom ${nomCls}">${formatTrxValue(t)}</div>
+              ${safeUrl ? `<button type="button" class="btn-soft no-print" data-preview-url="${escapeHtml(safeUrl)}" style="margin-top:6px; padding:4px 8px; font-size:11px;">Lihat Bukti</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    listEl.querySelectorAll('[data-preview-url]').forEach(btn => {
+      btn.addEventListener('click', () => openLightbox(btn.dataset.previewUrl, 'Bukti Transaksi'));
+    });
   }
 
   function renderDashboard() {
@@ -3767,6 +4265,80 @@
     // Division View Filters & Print
     document.getElementById('divSearchInput').addEventListener('input', renderDivisionView);
     document.getElementById('btnPrintDiv').addEventListener('click', () => window.print());
+
+    // Mobile nav horizontal scroll hints
+    const mobNavBarEl = document.getElementById('mobNavBar');
+    const mobScrollL = document.getElementById('mobNavScrollLeft');
+    const mobScrollR = document.getElementById('mobNavScrollRight');
+    if (mobNavBarEl) {
+      mobNavBarEl.addEventListener('scroll', updateMobNavScrollHints, { passive: true });
+      window.addEventListener('resize', updateMobNavScrollHints);
+    }
+    if (mobScrollL && mobNavBarEl) {
+      mobScrollL.addEventListener('click', () => {
+        mobNavBarEl.scrollBy({ left: -160, behavior: 'smooth' });
+      });
+    }
+    if (mobScrollR && mobNavBarEl) {
+      mobScrollR.addEventListener('click', () => {
+        mobNavBarEl.scrollBy({ left: 160, behavior: 'smooth' });
+      });
+    }
+
+    // Dashboard 4 clickable stat cards -> view-rekap
+    document.querySelectorAll('.stat-box.clickable[data-rekap]').forEach(box => {
+      const go = () => navigateTo('rekap:' + box.dataset.rekap);
+      box.addEventListener('click', go);
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+
+    // Division 4 clickable stat cards -> instant filter & scroll
+    document.querySelectorAll('#divStatsGrid .stat-box[data-div-filter]').forEach(box => {
+      const applyFilter = () => {
+        const key = box.dataset.divFilter;
+        if (key === 'IN_UANG') {
+          divFilterBentuk = 'UANG';
+          divFilterJenis = 'PEMASUKAN';
+          document.getElementById('divBentukPickerLabel').textContent = 'Uang Saja (Rp)';
+          document.getElementById('divJenisPickerLabel').textContent = 'Pemasukan Saja (+)';
+        } else if (key === 'OUT_UANG') {
+          divFilterBentuk = 'UANG';
+          divFilterJenis = 'PENGELUARAN';
+          document.getElementById('divBentukPickerLabel').textContent = 'Uang Saja (Rp)';
+          document.getElementById('divJenisPickerLabel').textContent = 'Pengeluaran Saja (-)';
+        } else if (key === 'ALL_GABAH') {
+          divFilterBentuk = 'GABAH';
+          divFilterJenis = 'ALL';
+          document.getElementById('divBentukPickerLabel').textContent = 'Gabah Saja (Kg)';
+          document.getElementById('divJenisPickerLabel').textContent = 'Semua Jenis';
+        } else {
+          divFilterBentuk = 'UANG';
+          divFilterJenis = 'ALL';
+          document.getElementById('divBentukPickerLabel').textContent = 'Uang Saja (Rp)';
+          document.getElementById('divJenisPickerLabel').textContent = 'Semua Jenis';
+        }
+        renderDivisionView();
+        const trxList = document.getElementById('divTrxList');
+        if (trxList) trxList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      box.addEventListener('click', applyFilter);
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); applyFilter(); }
+      });
+    });
+
+    // Rekap view events
+    document.getElementById('btnBackFromRekap').addEventListener('click', () => navigateTo('dashboard'));
+    document.getElementById('btnPrintRekap').addEventListener('click', () => window.print());
+    document.getElementById('rekapSearchInput').addEventListener('input', renderRekapView);
+    document.querySelectorAll('.rekap-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRekapMode = btn.dataset.rekapTab;
+        renderRekapView();
+      });
+    });
     document.getElementById('btnDivQuickAdd').addEventListener('click', () => {
       navigateTo('admin');
       document.getElementById('trxDivisiVal').value = currentDivisiKode;
@@ -3980,16 +4552,32 @@
   // =========================================================================
   // BOOTSTRAP
   // =========================================================================
+  function shouldSkipSilentSync() {
+    if (document.hidden) return true;
+    const activeEl = document.activeElement;
+    if (activeEl && ['INPUT', 'TEXTAREA'].includes(activeEl.tagName)) return true;
+    if (pickerOv.style.display === 'flex' || calOv.style.display === 'flex' || ssOverlay.style.display === 'flex') return true;
+    return false;
+  }
+
   function startAutoRefresh() {
     if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+    const intervalMs = currentUser ? 30000 : 20000;
     autoRefreshTimer = setInterval(() => {
-      if (document.hidden) return;
-      const activeEl = document.activeElement;
-      if (activeEl && ['INPUT', 'TEXTAREA'].includes(activeEl.tagName)) return;
-      if (pickerOv.style.display === 'flex' || calOv.style.display === 'flex' || ssOverlay.style.display === 'flex') return;
+      if (shouldSkipSilentSync()) return;
       refreshData(true);
-    }, 60000);
+    }, intervalMs);
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !shouldSkipSilentSync()) refreshData(true);
+  });
+  window.addEventListener('focus', () => {
+    if (!shouldSkipSilentSync()) refreshData(true);
+  });
+  window.addEventListener('online', () => {
+    refreshData(true);
+  });
 
   document.addEventListener('DOMContentLoaded', () => {
     buildSidebarDivisions();
@@ -4016,6 +4604,7 @@
     }
 
     renderAll();
+    setTimeout(updateMobNavScrollHints, 120);
     refreshData(true);
     startAutoRefresh();
   });
