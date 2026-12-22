@@ -903,16 +903,32 @@
       transform: translateY(0);
     }
     .stat-click-hint {
-      position: absolute;
-      top: 10px;
-      right: 10px;
+      position: static;
       display: inline-flex;
       align-items: center;
       gap: 2px;
+      margin-top: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(30, 77, 72, 0.08);
       font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.2px;
-      opacity: 0.72;
+      line-height: 1.3;
+      opacity: 0.9;
+    }
+    .stat-box.primary .stat-click-hint {
+      background: rgba(252, 226, 166, 0.16);
+      color: #FCE2A6;
+    }
+    .stat-box.income .stat-click-hint {
+      background: rgba(46, 125, 86, 0.12);
+    }
+    .stat-box.expense .stat-click-hint {
+      background: rgba(185, 68, 56, 0.12);
+    }
+    .stat-box.gabah .stat-click-hint {
+      background: rgba(138, 93, 18, 0.12);
     }
     .stat-box.primary .stat-click-hint { color: #FCE2A6; opacity: 0.9; }
     .stat-box.income .stat-click-hint { color: var(--sage-dark); }
@@ -1920,28 +1936,28 @@
         <!-- RINGKASAN TOTAL GABUNGAN -->
         <div class="stats-grid-4">
           <div class="stat-box income clickable" data-rekap="IN_UANG" role="button" tabindex="0" aria-label="Lihat rincian pemasukan uang">
-            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Pemasukan Uang</div>
             <div class="stat-val" id="dashTotalIn">Rp0</div>
             <div class="stat-sub">Kas tunai semua pos</div>
+            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
           </div>
           <div class="stat-box expense clickable" data-rekap="OUT_UANG" role="button" tabindex="0" aria-label="Lihat rincian pengeluaran uang">
-            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Pengeluaran Uang</div>
             <div class="stat-val" id="dashTotalOut">Rp0</div>
             <div class="stat-sub">Kas tunai semua pos</div>
+            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
           </div>
           <div class="stat-box primary clickable" data-rekap="SALDO_UANG" role="button" tabindex="0" aria-label="Lihat rincian total saldo uang">
-            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Total Saldo Uang</div>
             <div class="stat-val" id="dashTotalSaldo">Rp0</div>
             <div class="stat-sub" id="dashTotalTrx">0 transaksi tercatat</div>
+            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
           </div>
           <div class="stat-box gabah clickable" data-rekap="GABAH" role="button" tabindex="0" aria-label="Lihat rincian total stok gabah">
-            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Total Stok Gabah</div>
             <div class="stat-val" id="dashTotalGabah">0 kg</div>
             <div class="stat-sub" id="dashTotalGabahSub">Wakaf &amp; Pupuk</div>
+            <span class="stat-click-hint">Rincian<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
           </div>
         </div>
 
@@ -1997,28 +2013,28 @@
 
         <div class="stats-grid-3" id="divStatsGrid">
           <div class="stat-box income clickable" data-div-filter="IN_UANG" role="button" tabindex="0">
-            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Pemasukan Uang</div>
             <div class="stat-val" id="divStatIn">Rp0</div>
             <div class="stat-sub" id="divStatInCnt">0 catatan</div>
+            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
           </div>
           <div class="stat-box expense clickable" data-div-filter="OUT_UANG" role="button" tabindex="0">
-            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Pengeluaran Uang</div>
             <div class="stat-val" id="divStatOut">Rp0</div>
             <div class="stat-sub" id="divStatOutCnt">0 catatan</div>
+            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
           </div>
           <div class="stat-box primary clickable" data-div-filter="ALL_UANG" role="button" tabindex="0">
-            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Saldo Uang</div>
             <div class="stat-val" id="divStatSaldo">Rp0</div>
             <div class="stat-sub" id="divStatScopeLabel">Sesuai filter</div>
+            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
           </div>
           <div class="stat-box gabah clickable" id="divStatGabahBox" data-div-filter="ALL_GABAH" role="button" tabindex="0" style="display:none;">
-            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
             <div class="stat-label">Stok Gabah</div>
             <div class="stat-val" id="divStatGabah">0 kg</div>
             <div class="stat-sub" id="divStatGabahSub">Masuk 0 / Keluar 0 kg</div>
+            <span class="stat-click-hint">Filter<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
           </div>
         </div>
 
