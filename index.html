@@ -808,6 +808,59 @@
     .pill-out { background: var(--danger-soft); color: var(--danger-dark); }
     .pill-div { background: var(--kuning-soft); color: var(--kuning-gelap); }
     .pill-dark { background: rgba(30, 77, 72, 0.1); color: var(--hijau-teduh); }
+    .pill-gabah { background: var(--kuning-soft); color: #8A5D12; border: 1px solid rgba(217, 161, 59, 0.45); }
+    .stat-box.gabah {
+      background: linear-gradient(145deg, #FFFFFF 0%, var(--kuning-soft) 100%);
+      border-color: rgba(217, 161, 59, 0.4);
+    }
+    .stat-box.gabah .stat-val { color: #8A5D12; }
+    .stats-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 900px) {
+      .stats-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .stats-grid-4 { gap: 7px; }
+      .stats-grid-4 .stat-box { padding: 11px 10px; }
+    }
+    .filter-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .filter-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .filter-grid-4 { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+    }
+    .trx-card.gabah { border-left: 4px solid var(--kuning-padi); }
+    .trx-nom.gabah-in { color: #8A5D12; }
+    .trx-nom.gabah-out { color: var(--danger-dark); }
+    .div-gabah-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--kuning-soft);
+      color: #8A5D12;
+      border: 1px solid rgba(217, 161, 59, 0.45);
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+    .jenis-btn.active-gabah {
+      background: var(--kuning-soft);
+      border-color: var(--kuning-padi);
+      color: #8A5D12;
+    }
 
     /* FORM & INPUTS */
     .form-group {
@@ -1682,21 +1735,26 @@
         </div>
 
         <!-- RINGKASAN TOTAL GABUNGAN -->
-        <div class="stats-grid-3">
+        <div class="stats-grid-4">
           <div class="stat-box income">
-            <div class="stat-label">Total Pemasukan</div>
+            <div class="stat-label">Pemasukan Uang</div>
             <div class="stat-val" id="dashTotalIn">Rp0</div>
-            <div class="stat-sub">Semua pos kas</div>
+            <div class="stat-sub">Kas tunai semua pos</div>
           </div>
           <div class="stat-box expense">
-            <div class="stat-label">Total Pengeluaran</div>
+            <div class="stat-label">Pengeluaran Uang</div>
             <div class="stat-val" id="dashTotalOut">Rp0</div>
-            <div class="stat-sub">Semua pos kas</div>
+            <div class="stat-sub">Kas tunai semua pos</div>
           </div>
           <div class="stat-box primary">
-            <div class="stat-label">Total Saldo Akhir</div>
+            <div class="stat-label">Total Saldo Uang</div>
             <div class="stat-val" id="dashTotalSaldo">Rp0</div>
             <div class="stat-sub" id="dashTotalTrx">0 transaksi tercatat</div>
+          </div>
+          <div class="stat-box gabah">
+            <div class="stat-label">Total Stok Gabah</div>
+            <div class="stat-val" id="dashTotalGabah">0 kg</div>
+            <div class="stat-sub" id="dashTotalGabahSub">Wakaf &amp; Pupuk</div>
           </div>
         </div>
 
@@ -1750,21 +1808,26 @@
           <div style="margin-top:8px; font-size:11px; color:var(--text-muted); font-weight:600;" id="divViewUpdated"></div>
         </div>
 
-        <div class="stats-grid-3">
+        <div class="stats-grid-3" id="divStatsGrid">
           <div class="stat-box income">
-            <div class="stat-label">Pemasukan</div>
+            <div class="stat-label">Pemasukan Uang</div>
             <div class="stat-val" id="divStatIn">Rp0</div>
             <div class="stat-sub" id="divStatInCnt">0 catatan</div>
           </div>
           <div class="stat-box expense">
-            <div class="stat-label">Pengeluaran</div>
+            <div class="stat-label">Pengeluaran Uang</div>
             <div class="stat-val" id="divStatOut">Rp0</div>
             <div class="stat-sub" id="divStatOutCnt">0 catatan</div>
           </div>
           <div class="stat-box primary">
-            <div class="stat-label">Saldo Akhir</div>
+            <div class="stat-label">Saldo Uang</div>
             <div class="stat-val" id="divStatSaldo">Rp0</div>
             <div class="stat-sub" id="divStatScopeLabel">Sesuai filter</div>
+          </div>
+          <div class="stat-box gabah" id="divStatGabahBox" style="display:none;">
+            <div class="stat-label">Stok Gabah</div>
+            <div class="stat-val" id="divStatGabah">0 kg</div>
+            <div class="stat-sub" id="divStatGabahSub">Masuk 0 / Keluar 0 kg</div>
           </div>
         </div>
 
@@ -1795,10 +1858,17 @@
             <span>Rincian Catatan Keuangan</span>
             <span id="divTrxCountLabel" style="font-size:11.5px; color:var(--text-muted); font-weight:600;">0 transaksi</span>
           </div>
-          <div class="filter-grid no-print">
+          <div class="filter-grid-4 no-print">
             <div>
               <label for="divSearchInput">Cari Keterangan / Pencatat</label>
-              <input type="text" id="divSearchInput" placeholder="Ketik kata kunci (misal: pupuk, iuran)...">
+              <input type="text" id="divSearchInput" placeholder="Ketik kata kunci (misal: pupuk, gabah)...">
+            </div>
+            <div>
+              <label>Filter Bentuk</label>
+              <button type="button" class="picker-trigger" id="divBentukPickerBtn">
+                <span class="picker-trigger-text" id="divBentukPickerLabel">Uang &amp; Gabah</span>
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
             </div>
             <div>
               <label>Filter Bulan</label>
@@ -1875,6 +1945,10 @@
             <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
             Input &amp; Kelola Transaksi
           </button>
+          <button type="button" class="subtab-btn" data-admtab="jualgabah" id="admTabJualGabahBtn">
+            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Jual Gabah &rarr; Uang
+          </button>
           <button type="button" class="subtab-btn" data-admtab="settings" id="admTabSettingsBtn" style="display:none;">
             <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
             Wallpaper &amp; Pengumuman
@@ -1930,8 +2004,17 @@
               </div>
 
               <div class="form-group">
-                <label for="trxNominalInput">Nominal (Rp) <span class="req">*</span></label>
-                <input type="number" id="trxNominalInput" inputmode="numeric" min="1" placeholder="Contoh: 150000">
+                <label>Bentuk / Satuan <span class="req">*</span></label>
+                <input type="hidden" id="trxBentukVal" value="UANG">
+                <div class="jenis-toggle">
+                  <button type="button" class="jenis-btn active-in" id="btnBentukUang">Uang (Rp)</button>
+                  <button type="button" class="jenis-btn" id="btnBentukGabah">Gabah (Kg)</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="trxNominalInput" id="trxNominalLabel">Nominal (Rp) <span class="req">*</span></label>
+                <input type="number" id="trxNominalInput" inputmode="decimal" step="any" min="0.01" placeholder="Contoh: 150000">
                 <div id="trxNominalPreview" style="font-size:11.5px; color:var(--sage-dark); font-weight:700; margin-top:4px;"></div>
               </div>
 
@@ -1981,6 +2064,51 @@
               </div>
               <div class="trx-list grid-2" id="admTrxList"></div>
             </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB JUAL GABAH -> UANG -->
+        <div id="admtab-jualgabah" class="admtab-pane" style="display:none;">
+          <div class="card" style="max-width:640px; border-left:4px solid var(--kuning-padi);">
+            <div class="section-title">Konversi / Penjualan Gabah menjadi Uang</div>
+            <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 14px; line-height:1.5;">
+              Sekali simpan akan otomatis mencatat <b>2 baris berpasangan</b> di Google Sheets: pengeluaran stok gabah (<b>-kg</b>) dan pemasukan uang tunai (<b>+Rp</b>).
+            </p>
+            <div class="row-2 stack-mobile">
+              <div class="form-group">
+                <label>Divisi Sumber Gabah <span class="req">*</span></label>
+                <input type="hidden" id="jgDivisiVal" value="WAKAF">
+                <button type="button" class="picker-trigger" id="jgDivisiBtn">
+                  <span class="picker-trigger-text" id="jgDivisiLabel">Laporan Wakaf</span>
+                  <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div id="jgStokInfo" style="font-size:11.5px; color:#8A5D12; font-weight:800; margin-top:5px;">Stok tersedia: 0 kg</div>
+              </div>
+              <div class="form-group">
+                <label>Tanggal Penjualan <span class="req">*</span></label>
+                <input type="hidden" id="jgTanggalVal" value="">
+                <button type="button" class="picker-trigger" id="jgTanggalBtn">
+                  <span class="picker-trigger-text" id="jgTanggalLabel">Pilih tanggal...</span>
+                  <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="row-2 stack-mobile">
+              <div class="form-group">
+                <label for="jgBeratInput">Berat Gabah Dijual (Kg) <span class="req">*</span></label>
+                <input type="number" id="jgBeratInput" inputmode="decimal" step="any" min="0.01" placeholder="Contoh: 100">
+              </div>
+              <div class="form-group">
+                <label for="jgNominalInput">Hasil Penjualan (Rp) <span class="req">*</span></label>
+                <input type="number" id="jgNominalInput" inputmode="numeric" min="1" placeholder="Contoh: 650000">
+                <div id="jgPricePerKg" style="font-size:11px; color:var(--sage-dark); font-weight:700; margin-top:4px;"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="jgKetInput">Keterangan Tambahan (Opsional)</label>
+              <input type="text" id="jgKetInput" placeholder="Contoh: Dijual ke pengepul Pak H. Dedi">
+            </div>
+            <button type="button" class="btn-primary" id="btnSaveJualGabah">Catat Penjualan Gabah</button>
           </div>
         </div>
 
@@ -2173,6 +2301,8 @@
   let currentDivisiKode = 'WAKAF';
   let divFilterMonth = 'ALL';
   let divFilterJenis = 'ALL';
+  let divFilterBentuk = 'ALL';
+  const DIVISI_GABAH_DEFAULT = ['WAKAF', 'PUPUK_PEMUDA', 'PUPUK_ORTU'];
   let admFilterDivisi = 'ALL';
   let appData = {
     ringkasan: { divisi: [], total: { pemasukan: 0, pengeluaran: 0, saldo: 0, jumlahTransaksi: 0 } },
@@ -2203,7 +2333,15 @@
   // HELPER FORMAT & STORAGE AMAN
   // =========================================================================
   const formatRp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+  const formatKg = (n) => {
+    const val = Math.round((Number(n || 0)) * 100) / 100;
+    return val.toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' kg';
+  };
   const formatRpSigned = (jenis, n) => (jenis === 'PENGELUARAN' ? '-' : '+') + formatRp(n);
+  const formatTrxValue = (t) => {
+    const sign = t.jenis === 'PENGELUARAN' ? '-' : '+';
+    return t.bentuk === 'GABAH' ? (sign + formatKg(t.nominal)) : (sign + formatRp(t.nominal));
+  };
 
   function safeGetStorage(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -2706,7 +2844,9 @@
     if (currentView === 'division') {
       divFilterMonth = 'ALL';
       divFilterJenis = 'ALL';
+      divFilterBentuk = 'ALL';
       document.getElementById('divSearchInput').value = '';
+      document.getElementById('divBentukPickerLabel').textContent = 'Uang & Gabah';
       document.getElementById('divMonthPickerLabel').textContent = 'Semua Bulan';
       document.getElementById('divJenisPickerLabel').textContent = 'Semua Jenis';
       renderDivisionView();
@@ -2802,19 +2942,22 @@
     }
 
     // TOTAL GABUNGAN
-    const tot = (appData.ringkasan && appData.ringkasan.total) ? appData.ringkasan.total : { pemasukan: 0, pengeluaran: 0, saldo: 0, jumlahTransaksi: 0 };
+    const tot = (appData.ringkasan && appData.ringkasan.total) ? appData.ringkasan.total : { pemasukan: 0, pengeluaran: 0, saldo: 0, stokGabah: 0, jumlahTransaksi: 0 };
     document.getElementById('dashTotalIn').textContent = formatRp(tot.pemasukan);
     document.getElementById('dashTotalOut').textContent = formatRp(tot.pengeluaran);
     document.getElementById('dashTotalSaldo').textContent = formatRp(tot.saldo);
     document.getElementById('dashTotalTrx').textContent = (tot.jumlahTransaksi || 0) + ' transaksi tercatat';
+    document.getElementById('dashTotalGabah').textContent = formatKg(tot.stokGabah || 0);
+    document.getElementById('dashTotalGabahSub').textContent = 'Wakaf & Pupuk';
 
     // KARTU 6 DIVISI
     const divRows = (appData.ringkasan && Array.isArray(appData.ringkasan.divisi)) ? appData.ringkasan.divisi : [];
     const grid = document.getElementById('dashboardDivisionsGrid');
     grid.innerHTML = DIVISI_META.map(meta => {
       const found = divRows.find(r => r.kodeDivisi === meta.kode) || {
-        totalPemasukan: 0, totalPengeluaran: 0, saldoAkhir: 0, jumlahTransaksi: 0, terakhirDiperbarui: ''
+        totalPemasukan: 0, totalPengeluaran: 0, saldoAkhir: 0, stokGabah: 0, gabahMasuk: 0, gabahKeluar: 0, jumlahTransaksi: 0, terakhirDiperbarui: ''
       };
+      const showGabah = DIVISI_GABAH_DEFAULT.includes(meta.kode) || (found.gabahMasuk || 0) > 0 || (found.gabahKeluar || 0) > 0;
       const upd = found.terakhirDiperbarui ? ('Update: ' + formatTanggalIndo(found.terakhirDiperbarui)) : 'Belum ada transaksi';
       return `
         <article class="div-card" data-open-div="${meta.kode}">
@@ -2827,8 +2970,9 @@
           </div>
           <div class="div-card-footer">
             <div style="min-width:0; flex:1;">
-              <div class="div-saldo-lbl">Saldo Akhir</div>
+              <div class="div-saldo-lbl">Saldo Uang</div>
               <div class="div-saldo-val auto-fit-val">${formatRp(found.saldoAkhir)}</div>
+              ${showGabah ? `<div><span class="div-gabah-chip">Gabah: ${formatKg(found.stokGabah || 0)}</span></div>` : ''}
             </div>
             <div class="div-meta">
               <div>${found.jumlahTransaksi || 0} catatan</div>
@@ -2863,23 +3007,44 @@
 
     const q = (document.getElementById('divSearchInput').value || '').toLowerCase().trim();
     const filtered = allDivTrx.filter(t => {
+      const bVal = (t.bentuk || 'UANG').toUpperCase();
+      const bOk = divFilterBentuk === 'ALL' || bVal === divFilterBentuk;
       const mOk = divFilterMonth === 'ALL' || (t.tanggal && t.tanggal.startsWith(divFilterMonth));
       const jOk = divFilterJenis === 'ALL' || t.jenis === divFilterJenis;
       const qOk = !q || t.keterangan.toLowerCase().includes(q) || t.diinputOleh.toLowerCase().includes(q) || t.idTransaksi.toLowerCase().includes(q);
-      return mOk && jOk && qOk;
+      return bOk && mOk && jOk && qOk;
     });
 
     let sumIn = 0, sumOut = 0, cntIn = 0, cntOut = 0;
+    let gIn = 0, gOut = 0;
     filtered.forEach(t => {
-      if (t.jenis === 'PEMASUKAN') { sumIn += Number(t.nominal || 0); cntIn++; }
-      else { sumOut += Number(t.nominal || 0); cntOut++; }
+      const bVal = (t.bentuk || 'UANG').toUpperCase();
+      if (bVal === 'GABAH') {
+        if (t.jenis === 'PEMASUKAN') gIn += Number(t.nominal || 0);
+        else gOut += Number(t.nominal || 0);
+      } else {
+        if (t.jenis === 'PEMASUKAN') { sumIn += Number(t.nominal || 0); cntIn++; }
+        else { sumOut += Number(t.nominal || 0); cntOut++; }
+      }
     });
     const saldo = sumIn - sumOut;
+    const hasGabah = DIVISI_GABAH_DEFAULT.includes(currentDivisiKode) || allDivTrx.some(t => (t.bentuk || 'UANG') === 'GABAH');
+    const divGridEl = document.getElementById('divStatsGrid');
+    const gabahBoxEl = document.getElementById('divStatGabahBox');
+    if (hasGabah) {
+      divGridEl.className = 'stats-grid-4';
+      gabahBoxEl.style.display = 'block';
+      document.getElementById('divStatGabah').textContent = formatKg(gIn - gOut);
+      document.getElementById('divStatGabahSub').textContent = 'Masuk ' + formatKg(gIn) + ' / Keluar ' + formatKg(gOut);
+    } else {
+      divGridEl.className = 'stats-grid-3';
+      gabahBoxEl.style.display = 'none';
+    }
 
     document.getElementById('divStatIn').textContent = formatRp(sumIn);
-    document.getElementById('divStatInCnt').textContent = cntIn + ' catatan masuk';
+    document.getElementById('divStatInCnt').textContent = cntIn + ' catatan uang';
     document.getElementById('divStatOut').textContent = formatRp(sumOut);
-    document.getElementById('divStatOutCnt').textContent = cntOut + ' catatan keluar';
+    document.getElementById('divStatOutCnt').textContent = cntOut + ' catatan uang';
     document.getElementById('divStatSaldo').textContent = formatRp(saldo);
     document.getElementById('divStatScopeLabel').textContent = divFilterMonth === 'ALL' ? 'Semua periode' : formatMonthLabel(divFilterMonth);
 
@@ -2900,18 +3065,21 @@
     } else {
       listEl.innerHTML = filtered.map(t => {
         const isIn = t.jenis === 'PEMASUKAN';
-        const cls = isIn ? 'pemasukan' : 'pengeluaran';
+        const isGabah = (t.bentuk || 'UANG') === 'GABAH';
+        const cls = isGabah ? 'gabah' : (isIn ? 'pemasukan' : 'pengeluaran');
+        const nomCls = isGabah ? (isIn ? 'gabah-in' : 'gabah-out') : cls;
         return `
           <div class="trx-card ${cls}">
             <div class="trx-top">
               <div style="min-width:0; flex:1;">
                 <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:5px;">
                   <span class="pill ${isIn ? 'pill-in' : 'pill-out'}">${isIn ? 'PEMASUKAN' : 'PENGELUARAN'}</span>
+                  ${isGabah ? '<span class="pill pill-gabah">GABAH (KG)</span>' : ''}
                   <span style="font-size:11px; color:var(--text-muted); font-weight:600;">${escapeHtml(formatTanggalIndo(t.tanggal))}</span>
                 </div>
                 <div class="trx-ket">${escapeHtml(t.keterangan)}</div>
               </div>
-              <div class="trx-nom ${cls}">${formatRpSigned(t.jenis, t.nominal)}</div>
+              <div class="trx-nom ${nomCls}">${formatTrxValue(t)}</div>
             </div>
             <div class="trx-meta">
               <span>Dicatat: <b>${escapeHtml(t.diinputOleh || 'Pengurus')}</b></span>
@@ -3013,6 +3181,7 @@
     document.querySelectorAll('.admtab-pane').forEach(p => p.style.display = 'none');
     const el = document.getElementById('admtab-' + tabKey);
     if (el) el.style.display = 'block';
+    if (tabKey === 'jualgabah') refreshJualGabahForm();
     if (tabKey === 'settings') populateSettingsForm();
     if (tabKey === 'accounts') renderAdminAccounts();
   }
@@ -3056,6 +3225,7 @@
     }
 
     renderAdminTrxList();
+    refreshJualGabahForm();
     if (isSuper) {
       populateSettingsForm();
       renderAdminAccounts();
@@ -3066,6 +3236,122 @@
     document.getElementById('trxJenisVal').value = jenis;
     document.getElementById('btnJenisIn').className = 'jenis-btn' + (jenis === 'PEMASUKAN' ? ' active-in' : '');
     document.getElementById('btnJenisOut').className = 'jenis-btn' + (jenis === 'PENGELUARAN' ? ' active-out' : '');
+  }
+
+  function setTrxBentuk(bentuk) {
+    const b = bentuk === 'GABAH' ? 'GABAH' : 'UANG';
+    document.getElementById('trxBentukVal').value = b;
+    document.getElementById('btnBentukUang').className = 'jenis-btn' + (b === 'UANG' ? ' active-in' : '');
+    document.getElementById('btnBentukGabah').className = 'jenis-btn' + (b === 'GABAH' ? ' active-gabah' : '');
+    const lbl = document.getElementById('trxNominalLabel');
+    const inp = document.getElementById('trxNominalInput');
+    if (b === 'GABAH') {
+      lbl.innerHTML = 'Berat Gabah (Kg) <span class="req">*</span>';
+      inp.placeholder = 'Contoh: 50 atau 25.5';
+    } else {
+      lbl.innerHTML = 'Nominal (Rp) <span class="req">*</span>';
+      inp.placeholder = 'Contoh: 150000';
+    }
+    updateNominalPreview();
+  }
+
+  function updateNominalPreview() {
+    const b = document.getElementById('trxBentukVal').value;
+    const raw = String(document.getElementById('trxNominalInput').value || '').replace(',', '.').replace(/[^0-9.]/g, '');
+    const val = Number(raw);
+    const prev = document.getElementById('trxNominalPreview');
+    if (!val || val <= 0) { prev.textContent = ''; return; }
+    if (b === 'GABAH') {
+      prev.style.color = '#8A5D12';
+      prev.textContent = 'Terbaca: ' + formatKg(val);
+    } else {
+      prev.style.color = 'var(--sage-dark)';
+      prev.textContent = 'Terbaca: ' + formatRp(val);
+    }
+  }
+
+  function getStokGabahForDiv(kode) {
+    let masuk = 0, keluar = 0;
+    (appData.transaksi || []).forEach(t => {
+      if (t.kodeDivisi === kode && (t.bentuk || 'UANG') === 'GABAH') {
+        if (t.jenis === 'PEMASUKAN') masuk += Number(t.nominal || 0);
+        else keluar += Number(t.nominal || 0);
+      }
+    });
+    return Math.round((masuk - keluar) * 100) / 100;
+  }
+
+  function refreshJualGabahForm() {
+    if (!currentUser) return;
+    const isSuper = currentUser.role === 'SUPER_ADMIN';
+    const btn = document.getElementById('jgDivisiBtn');
+    if (!isSuper) {
+      document.getElementById('jgDivisiVal').value = currentUser.divisiAkses;
+      document.getElementById('jgDivisiLabel').textContent = getDivMeta(currentUser.divisiAkses).nama;
+      btn.disabled = true;
+    } else {
+      btn.disabled = false;
+      if (!document.getElementById('jgDivisiVal').value) {
+        document.getElementById('jgDivisiVal').value = 'WAKAF';
+        document.getElementById('jgDivisiLabel').textContent = getDivMeta('WAKAF').nama;
+      }
+    }
+    if (!document.getElementById('jgTanggalVal').value) {
+      const today = toIsoDate(new Date());
+      document.getElementById('jgTanggalVal').value = today;
+      document.getElementById('jgTanggalLabel').textContent = formatTanggalIndo(today);
+    }
+    const stok = getStokGabahForDiv(document.getElementById('jgDivisiVal').value);
+    document.getElementById('jgStokInfo').textContent = 'Stok tersedia: ' + formatKg(stok);
+  }
+
+  async function saveJualGabah() {
+    const kodeDivisi = document.getElementById('jgDivisiVal').value;
+    const tanggal = document.getElementById('jgTanggalVal').value;
+    const beratKg = Number(String(document.getElementById('jgBeratInput').value || '').replace(',', '.'));
+    const nominalRp = Number(String(document.getElementById('jgNominalInput').value || '').replace(/[^0-9]/g, ''));
+    const keterangan = document.getElementById('jgKetInput').value.trim();
+
+    if (!beratKg || beratKg <= 0) {
+      highlightError(document.getElementById('jgBeratInput'), 'Masukkan berat gabah (kg) yang dijual.');
+      return;
+    }
+    const stok = getStokGabahForDiv(kodeDivisi);
+    if (beratKg > stok) {
+      await showDialogAlert('Stok gabah divisi ini hanya tersisa ' + formatKg(stok) + '.', 'Stok Tidak Cukup', 'error');
+      return;
+    }
+    if (!nominalRp || nominalRp <= 0) {
+      highlightError(document.getElementById('jgNominalInput'), 'Masukkan hasil penjualan dalam Rupiah.');
+      return;
+    }
+    const ok = await showDialogConfirm(
+      'Catat penjualan ' + formatKg(beratKg) + ' menjadi ' + formatRp(nominalRp) + ' di ' + getDivMeta(kodeDivisi).nama + '?',
+      'Konfirmasi Jual Gabah', 'Ya, Catat', false
+    );
+    if (!ok) return;
+
+    try {
+      const res = await apiPost({
+        action: 'jualGabah',
+        username: currentUser.username,
+        password: currentUser.password,
+        data: { kodeDivisi, tanggal, beratKg, nominalRp, keterangan }
+      }, 'Mencatat penjualan gabah...');
+      if (res.status === 'sukses') {
+        document.getElementById('jgBeratInput').value = '';
+        document.getElementById('jgNominalInput').value = '';
+        document.getElementById('jgKetInput').value = '';
+        document.getElementById('jgPricePerKg').textContent = '';
+        showToast(res.pesan || 'Penjualan gabah tercatat!', '');
+        await refreshData(true);
+        refreshJualGabahForm();
+      } else {
+        await showDialogAlert(res.pesan || 'Gagal mencatat penjualan gabah.', 'Gagal', 'error');
+      }
+    } catch (e) {
+      await showDialogAlert('Koneksi gagal saat menyimpan. Coba lagi.', 'Error', 'error');
+    }
   }
 
   function resetTrxForm() {
@@ -3081,6 +3367,7 @@
       document.getElementById('trxDivisiLabel').textContent = getDivMeta(currentUser.divisiAkses).nama;
     }
     setTrxJenis('PEMASUKAN');
+    setTrxBentuk('UANG');
     document.getElementById('trxNominalInput').value = '';
     document.getElementById('trxNominalPreview').textContent = '';
     document.getElementById('trxKetInput').value = '';
@@ -3116,7 +3403,9 @@
 
     el.innerHTML = list.map(t => {
       const isIn = t.jenis === 'PEMASUKAN';
-      const cls = isIn ? 'pemasukan' : 'pengeluaran';
+      const isGabah = (t.bentuk || 'UANG') === 'GABAH';
+      const cls = isGabah ? 'gabah' : (isIn ? 'pemasukan' : 'pengeluaran');
+      const nomCls = isGabah ? (isIn ? 'gabah-in' : 'gabah-out') : cls;
       const meta = getDivMeta(t.kodeDivisi);
       return `
         <div class="trx-card ${cls}">
@@ -3125,11 +3414,12 @@
               <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap; margin-bottom:5px;">
                 <span class="pill pill-div">${escapeHtml(meta.short)}</span>
                 <span class="pill ${isIn ? 'pill-in' : 'pill-out'}">${isIn ? 'MASUK' : 'KELUAR'}</span>
+                ${isGabah ? '<span class="pill pill-gabah">GABAH</span>' : ''}
                 <span style="font-size:11px; color:var(--text-muted); font-weight:600;">${escapeHtml(formatTanggalIndo(t.tanggal))}</span>
               </div>
               <div class="trx-ket">${escapeHtml(t.keterangan)}</div>
             </div>
-            <div class="trx-nom ${cls}">${formatRpSigned(t.jenis, t.nominal)}</div>
+            <div class="trx-nom ${nomCls}">${formatTrxValue(t)}</div>
           </div>
           <div class="trx-meta">
             <span>${escapeHtml(t.diinputOleh || 'Pengurus')}</span>
@@ -3166,8 +3456,9 @@
     document.getElementById('trxTanggalVal').value = t.tanggal;
     document.getElementById('trxTanggalLabel').textContent = formatTanggalIndo(t.tanggal);
     setTrxJenis(t.jenis);
+    setTrxBentuk(t.bentuk || 'UANG');
     document.getElementById('trxNominalInput').value = t.nominal;
-    document.getElementById('trxNominalPreview').textContent = formatRp(t.nominal);
+    updateNominalPreview();
     document.getElementById('trxKetInput').value = t.keterangan;
     clearTrxFile();
     switchAdminSubtab('input');
@@ -3180,8 +3471,9 @@
     const kodeDivisi = document.getElementById('trxDivisiVal').value.trim();
     const tanggal = document.getElementById('trxTanggalVal').value.trim();
     const jenis = document.getElementById('trxJenisVal').value.trim();
+    const bentuk = document.getElementById('trxBentukVal').value.trim() || 'UANG';
     const nomEl = document.getElementById('trxNominalInput');
-    const nominal = Number(String(nomEl.value || '').replace(/[^0-9]/g, ''));
+    const nominal = Number(String(nomEl.value || '').replace(',', '.').replace(/[^0-9.]/g, ''));
     const ketEl = document.getElementById('trxKetInput');
     const keterangan = ketEl.value.trim();
 
@@ -3194,7 +3486,7 @@
       return;
     }
     if (!nominal || nominal <= 0) {
-      highlightError(nomEl, 'Masukkan nominal lebih dari Rp0.');
+      highlightError(nomEl, bentuk === 'GABAH' ? 'Masukkan berat gabah lebih dari 0 kg.' : 'Masukkan nominal lebih dari Rp0.');
       return;
     }
     if (!keterangan) {
@@ -3207,6 +3499,7 @@
       kodeDivisi,
       tanggal,
       jenis,
+      bentuk,
       nominal,
       keterangan
     };
@@ -3490,6 +3783,17 @@
         renderDivisionView();
       });
     });
+    document.getElementById('divBentukPickerBtn').addEventListener('click', () => {
+      openPicker('Filter Bentuk Transaksi', [
+        { value: 'ALL', label: 'Uang & Gabah' },
+        { value: 'UANG', label: 'Uang Saja (Rp)' },
+        { value: 'GABAH', label: 'Gabah Saja (Kg)' }
+      ], divFilterBentuk, (opt) => {
+        divFilterBentuk = opt.value;
+        document.getElementById('divBentukPickerLabel').textContent = opt.label;
+        renderDivisionView();
+      });
+    });
     document.getElementById('divJenisPickerBtn').addEventListener('click', () => {
       openPicker('Filter Jenis Transaksi', [
         { value: 'ALL', label: 'Semua Jenis' },
@@ -3526,11 +3830,39 @@
     });
     document.getElementById('btnJenisIn').addEventListener('click', () => setTrxJenis('PEMASUKAN'));
     document.getElementById('btnJenisOut').addEventListener('click', () => setTrxJenis('PENGELUARAN'));
+    document.getElementById('btnBentukUang').addEventListener('click', () => setTrxBentuk('UANG'));
+    document.getElementById('btnBentukGabah').addEventListener('click', () => setTrxBentuk('GABAH'));
     document.getElementById('trxNominalInput').addEventListener('input', (e) => {
       clearError(e.target);
-      const val = Number(String(e.target.value || '').replace(/[^0-9]/g, ''));
-      document.getElementById('trxNominalPreview').textContent = val > 0 ? ('Terbaca: ' + formatRp(val)) : '';
+      updateNominalPreview();
     });
+
+    // Event Jual Gabah
+    document.getElementById('jgDivisiBtn').addEventListener('click', () => {
+      if (!currentUser || currentUser.role !== 'SUPER_ADMIN') return;
+      openPicker('Pilih Divisi Sumber Gabah', DIVISI_META.map(d => ({
+        value: d.kode, label: d.nama, sub: 'Stok: ' + formatKg(getStokGabahForDiv(d.kode))
+      })), document.getElementById('jgDivisiVal').value, (opt) => {
+        document.getElementById('jgDivisiVal').value = opt.value;
+        document.getElementById('jgDivisiLabel').textContent = opt.label;
+        document.getElementById('jgStokInfo').textContent = 'Stok tersedia: ' + formatKg(getStokGabahForDiv(opt.value));
+      });
+    });
+    document.getElementById('jgTanggalBtn').addEventListener('click', () => {
+      openCalendar(document.getElementById('jgTanggalVal').value, (iso) => {
+        document.getElementById('jgTanggalVal').value = iso;
+        document.getElementById('jgTanggalLabel').textContent = iso ? formatTanggalIndo(iso) : 'Pilih tanggal...';
+      });
+    });
+    const updateJgEst = () => {
+      const kg = Number(String(document.getElementById('jgBeratInput').value || '').replace(',', '.'));
+      const rp = Number(String(document.getElementById('jgNominalInput').value || '').replace(/[^0-9]/g, ''));
+      const el = document.getElementById('jgPricePerKg');
+      el.textContent = (kg > 0 && rp > 0) ? ('Harga rata-rata: ' + formatRp(Math.round(rp / kg)) + ' / kg') : '';
+    };
+    document.getElementById('jgBeratInput').addEventListener('input', (e) => { clearError(e.target); updateJgEst(); });
+    document.getElementById('jgNominalInput').addEventListener('input', (e) => { clearError(e.target); updateJgEst(); });
+    document.getElementById('btnSaveJualGabah').addEventListener('click', saveJualGabah);
     document.getElementById('trxKetInput').addEventListener('input', (e) => clearError(e.target));
     document.getElementById('btnCancelEditTrx').addEventListener('click', resetTrxForm);
     document.getElementById('btnSaveTrx').addEventListener('click', saveTrx);
